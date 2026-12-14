@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GameExplorer from '../components/GameExplorer.vue';
+import { games } from '../data/site';
+---
+<Layout title="Games · Madison Esports">
+  <div class="wrap py-16">
+    <h1 class="display">What we play</h1>
+    <p class="mt-4 mb-10 text-xl text-muted">Filter by type, then pick a game.</p>
+    <GameExplorer client:load games={games} />
+  </div>
+</Layout>

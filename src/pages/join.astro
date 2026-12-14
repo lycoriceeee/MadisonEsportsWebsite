@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.vue';
+import Faq from '../components/Faq.vue';
+import { site, faq } from '../data/site';
+const answered = faq.filter((f) => f.a);
+---
+<Layout title="Join · Madison Esports">
+  <div class="wrap grid gap-12 py-16 lg:grid-cols-2">
+    <div>
+      <h1 class="display">Join the club</h1>
+      <p class="mt-4 max-w-md text-xl">For collegiate and community players, on a competitive roster or just for the casual nights.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {site.discord && <Button href={site.discord}>Join our Discord</Button>}
+        {site.email && <Button href={`mailto:${site.email}`} variant="outline">Email us</Button>}
+        <Button href="/games" variant="outline">See the games</Button>
+      </div>
+    </div>
+    <Faq client:visible items={answered} />
+  </div>
+</Layout>

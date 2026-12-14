@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/ui/Button.vue';
+import { site } from '../data/site';
+---
+<Layout title="About · Madison Esports">
+  <div class="wrap py-16">
+    <h1 class="display max-w-4xl">More than a scoreboard.</h1>
+    <p class="mt-8 max-w-2xl text-2xl">We are a home for competitive rosters, late-night lobbies and everyone in Madison who loves to play. {site.mission}</p>
+    {site.email && (
+      <p class="mt-8 max-w-2xl">For questions, sponsorship or school partnerships, email <a class="font-bold text-red underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    )}
+    <div class="mt-10"><Button href="/join" >How to join</Button></div>
+  </div>
+</Layout>

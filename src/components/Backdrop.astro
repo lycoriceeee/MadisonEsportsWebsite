@@ -1,0 +1,18 @@
+---
+// Moving red backdrop. Replaced by your own video once media.heroVideo is set.
+import { media } from '../data/site';
+---
+<div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+  {media.heroVideo ? (
+    <video class="size-full object-cover motion-reduce:hidden" src={media.heroVideo} poster={media.heroPoster || undefined} autoplay muted loop playsinline></video>
+  ) : (
+    <>
+      <div class="animate-drift absolute -top-1/4 right-[-10%] h-[90%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(225_20_31/0.55),transparent)]"></div>
+      <div class="animate-drift absolute bottom-[-20%] left-[-10%] h-[70%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgb(120_0_10/0.55),transparent)] [animation-delay:-9s]"></div>
+      <div class="absolute inset-x-[-50%] bottom-0 h-[150%] origin-bottom [transform:perspective(500px)_rotateX(66deg)] [mask-image:linear-gradient(transparent_20%,black_90%)]">
+        <div class="animate-grid size-full bg-[linear-gradient(rgb(225_20_31/0.7)_1px,transparent_1px),linear-gradient(90deg,rgb(225_20_31/0.7)_1px,transparent_1px)] bg-[size:80px_80px]"></div>
+      </div>
+    </>
+  )}
+  <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/50"></div>
+</div>

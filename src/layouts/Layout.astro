@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title: string; overlay?: boolean }
+const { title, overlay } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [['/games', 'Games'], ['/about', 'About'], ['/board', 'Board']];
+const socials = [{ label: 'Discord', url: site.discord }, ...site.socials].filter((s) => s.url);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="Madison Esports: collegiate and community esports in Madison, WI.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+</head>
+<body class="flex min-h-screen flex-col">
+  <header data-header class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-colors data-scrolled:border-white/10 data-scrolled:bg-ink/90">
+    <div class="wrap flex h-20 items-center justify-between gap-4">
+      <a href="/" class="text-xl font-bold tracking-wide uppercase">M<span class="text-red">/</span>E<span class="sr-only"> {site.name} home</span></a>
+      <nav aria-label="Main" class="small-caps flex items-center gap-3 sm:gap-10">
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={path === href ? 'page' : undefined} class="py-3 text-paper/80 hover:text-paper aria-[current=page]:text-red">{label}</a>
+        ))}
+        <a href="/join" aria-current={path === '/join' ? 'page' : undefined} class="border border-white/30 px-3 py-3 whitespace-nowrap sm:px-5 hover:border-red hover:bg-red">Join us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class:list={['flex-1', !overlay && 'pt-20']}><slot /></main>
+
+  <footer class="border-t border-white/10">
+    <div class="wrap small-caps flex flex-wrap justify-between gap-4 py-10 text-muted">
+      <p>© {new Date().getFullYear()} {site.name}, Madison, WI{site.email && <> <a class="ml-4" href={`mailto:${site.email}`}>{site.email}</a></>}</p>
+      {socials.length > 0 && (
+        <nav aria-label="Social" class="flex flex-wrap gap-6">{socials.map((s) => <a href={s.url}>{s.label}</a>)}</nav>
+      )}
+    </div>
+  </footer>
+  <script src="../scripts/effects.js"></script>
+</body>
+</html>
